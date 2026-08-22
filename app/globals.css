@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0b1120;
+  --color-foreground: #e2e8f0;
+
+  --color-surface: #0f172a;
+  --color-surface-2: #131c30;
+  --color-elevated: #1a2438;
+
+  --color-muted: #64748b;
+  --color-muted-foreground: #94a3b8;
+  --color-border: #1e293b;
+
+  --color-gold: #f59e0b;
+  --color-gold-soft: #fbbf24;
+  --color-gold-dim: #b45309;
+
+  --color-emerald: #10b981;
+  --color-emerald-soft: #34d399;
+
+  --color-rose: #f43f5e;
+  --color-sky: #38bdf8;
+
+  --font-sans: var(--font-tajawal), system-ui, sans-serif;
+  --font-display: var(--font-cairo), system-ui, sans-serif;
+
+  --radius: 1rem;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  background-color: var(--color-background);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient luxury backdrop */
+.bg-studio {
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(245, 158, 11, 0.08), transparent),
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(16, 185, 129, 0.06), transparent);
+}
+
+/* Frosted glass panel */
+.glass {
+  background: linear-gradient(180deg, rgba(26, 36, 56, 0.6), rgba(15, 23, 42, 0.5));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.glass-gold {
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.05), 0 12px 40px -12px rgba(245, 158, 11, 0.25);
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #fcd34d, #f59e0b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Thin scrollbar */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Floor planner grid */
+.planner-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+}
+
+/* Range input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-dim));
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fef3c7;
+  border: 3px solid var(--color-gold);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fef3c7;
+  border: 3px solid var(--color-gold);
+  cursor: pointer;
+}
+
+/* ===== Print styles for A4 Job Sheet ===== */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .print-sheet {
+    color: #000 !important;
+    background: #fff !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .print-sheet * {
+    color: #000 !important;
+    border-color: #444 !important;
+  }
+  .print-box {
+    border: 1px solid #333 !important;
+    background: #fff !important;
+  }
+}
